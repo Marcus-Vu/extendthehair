@@ -1,0 +1,153 @@
+{% comment %}
+  Icons Row section - trust badges / USPs
+  Inspired by myextensions.nl top bar style
+{% endcomment %}
+
+<div
+  class="icons-row-section"
+  data-section-id="{{ section.id }}"
+  data-section-type="icons-row"
+  style="background-color: {{ section.settings.background_color }}; padding: {{ section.settings.padding }}px 0; border-top: 1px solid #ececec; border-bottom: 1px solid #ececec;">
+
+  <div class="page-width">
+    <div class="icons-row">
+      {%- for block in section.blocks -%}
+        <div class="icons-row__item" {{ block.shopify_attributes }}>
+          <div class="icons-row__icon">
+            {%- if block.settings.icon == 'truck' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3m0 0h2l3 4v4h-2m-5-7H7m10 0v7H7v-7"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+            {%- elsif block.settings.icon == 'return' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+            {%- elsif block.settings.icon == 'star' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            {%- elsif block.settings.icon == 'heart' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            {%- elsif block.settings.icon == 'shield' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            {%- elsif block.settings.icon == 'scissors' -%}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            {%- else -%}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><polyline points="20 6 9 17 4 12"/></svg>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <div class="icons-row__text">{{ block.settings.title | escape }}</div>
+          {%- endif -%}
+          {%- if block.settings.subtitle != blank -%}
+            <div class="icons-row__subtitle">{{ block.settings.subtitle | escape }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+.icons-row-section .icons-row__subtitle {
+  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-size: 11px;
+  color: #999;
+  text-align: center;
+  margin-top: 4px;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Iconen Rij (USP's)",
+  "class": "index-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Achtergrondkleur",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Ruimte boven en onder",
+      "default": 30,
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "USP Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icoon",
+          "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Levering (vrachtwagen)" },
+            { "value": "return", "label": "Retourneren (pijlen)" },
+            { "value": "star", "label": "Kwaliteit (ster)" },
+            { "value": "heart", "label": "Zorg (hart)" },
+            { "value": "shield", "label": "Garantie (schild)" },
+            { "value": "scissors", "label": "Extensions (schaar)" },
+            { "value": "check", "label": "Vinkje" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Gratis verzending"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Ondertitel",
+          "default": "Vanaf €65"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Iconen Rij (USP's)",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Gratis verzending",
+            "subtitle": "Vanaf €65"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "30 dagen retour",
+            "subtitle": "Gratis retourneren"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "star",
+            "title": "+250.000 klanten",
+            "subtitle": "Tevreden kopers"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "scissors",
+            "title": "100% echt haar",
+            "subtitle": "Premium kwaliteit"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
